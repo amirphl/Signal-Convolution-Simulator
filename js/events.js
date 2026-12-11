@@ -130,22 +130,23 @@ function setEvents() {
     $('#btn_calc_conv').on('click', () => {
         $("#loading_icon").addClass('fa fa-spinner fa-spin');
         setTimeout(function () {
-            plotConv({
-                id_func_f: '#txt_func_f',
-                id_func_g: '#txt_func_g',
-                id_graph: 'graph_conv',
-                title: 'Convolution: f(x) ** g(x)',
-                xMinF: xMinF,
-                xMaxF: xMaxF,
-                xMinG: xMinG,
-                xMaxG: xMaxG,
-                xStep: convStep,
-                xShiftF: xShiftF,
-                xShiftG: xShiftG
-            });
-        }, 500);
-        setTimeout(function () {
-            $("#loading_icon").removeClass('fa fa-spinner fa-spin');
+            try {
+                plotConv({
+                    id_func_f: '#txt_func_f',
+                    id_func_g: '#txt_func_g',
+                    id_graph: 'graph_conv',
+                    title: 'Convolution: f(x) ** g(x)',
+                    xMinF: xMinF,
+                    xMaxF: xMaxF,
+                    xMinG: xMinG,
+                    xMaxG: xMaxG,
+                    xStep: convStep,
+                    xShiftF: xShiftF,
+                    xShiftG: xShiftG
+                });
+            } finally {
+                $("#loading_icon").removeClass('fa fa-spinner fa-spin');
+            }
         }, 500);
     });
 
@@ -169,9 +170,9 @@ function setEvents() {
             id_graph: 'graph_fft_g',
             title: 'FFT of g(x)',
             nfft: nfft,
-            xMin: xMinF,
-            xMax: xMaxF,
-            xShift: xShiftF
+            xMin: xMinG,
+            xMax: xMaxG,
+            xShift: xShiftG
         });
     });
 }

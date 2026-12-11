@@ -33,10 +33,10 @@ function calcFunc(calcObj) {
 }
 
 function calcConv(calcObj) {
-    let xMin = calcObj.xMinF + calcObj.xMinG;
-    let xMax = calcObj.xMaxF + calcObj.xMaxG;
-    let nMin = math.min(calcObj.xMinF, calcObj.xMinG);
-    let nMax = math.max(calcObj.xMaxF, calcObj.xMaxG);
+    let xMin = calcObj.xMinF + calcObj.xMinG + calcObj.xShiftF + calcObj.xShiftG;
+    let xMax = calcObj.xMaxF + calcObj.xMaxG + calcObj.xShiftF + calcObj.xShiftG;
+    let nMin = calcObj.xMinF + calcObj.xShiftF;
+    let nMax = calcObj.xMaxF + calcObj.xShiftF;
 
     let xShiftF = calcObj.xShiftF;
     let xShiftG = calcObj.xShiftG;
@@ -53,7 +53,7 @@ function calcConv(calcObj) {
         nVal.forEach(n => {
             // compute f(n)
             let yF = 0;
-            if (n >= calcObj.xMinF && n <= calcObj.xMaxF) {
+            if (n >= nMin && n <= nMax) {
                 scope.x = n - xShiftF;
                 yF = math.eval(calcObj.func_f, scope);
             } else {
@@ -63,7 +63,7 @@ function calcConv(calcObj) {
             //compute g(x-n)
             let yG = 0;
             let m = x - n;
-            if (m >= calcObj.xMinG && m <= calcObj.xMaxG) {
+            if (m >= calcObj.xMinG + xShiftG && m <= calcObj.xMaxG + xShiftG) {
                 scope.x = m - xShiftG;
                 yG = math.eval(calcObj.func_g, scope);
             } else {
@@ -170,13 +170,13 @@ function plotFFT(plotObj) {
     });
 
     // FFT
-    data = FFTLib.calcFFT(yVal, plotObj.nfft);
+    let data = FFTLib.calcFFT(yVal, plotObj.nfft);
 
     // rotating FFT
     let freqVal = _.range(-nfft2 + 1, nfft2 + 1, 1);
     freqVal = freqVal.map(v => v * freqD);
 
-    fftVal = data.magnitude();
+    let fftVal = data.magnitude();
     fftVal = _.concat(_.slice(fftVal, nfft2 + 1), _.slice(fftVal, 0, nfft2 + 1));
 
     // plot FFT magnitude
